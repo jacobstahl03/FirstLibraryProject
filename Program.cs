@@ -39,7 +39,11 @@ namespace ConsoleApplication1
                     Console.WriteLine("\nWho is the author of the book?");
                     string author = Console.ReadLine();
                     Console.WriteLine("\nWhat year was the book published");
-                    int year = Convert.ToInt32(Console.ReadLine());
+                    int year;
+                    while (!int.TryParse(Console.ReadLine(), out year))
+                    {
+                        Console.WriteLine("Please enter a valid year: ");
+                    }
                     Book book = new Book (title, author, year);
                     library.AddBook(book);
                     Console.WriteLine($"\n{book.Title} has been added to the library");
